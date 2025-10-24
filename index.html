@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Sphere - Precificação de Postes (FRONT-END)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="erp-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="material-icons">language</i> ERP Sphere
+            </div>
+            <nav class="menu">
+                <a href="#" class="nav-link active" data-page="dashboard"><i class="material-icons">dashboard</i> Dashboard</a>
+                <a href="#" class="nav-link" data-page="materiais"><i class="material-icons">storage</i> Materiais & Custos</a>
+                <a href="#" class="nav-link" data-page="precificacao"><i class="material-icons">attach_money</i> Precificação</a>
+                <a href="#" class="nav-link" data-page="custos-fixos"><i class="material-icons">monetization_on</i> Custos Fixos</a>
+                <a href="#" class="nav-link" data-page="orcamentos"><i class="material-icons">description</i> Orçamentos</a>
+                <a href="#" class="nav-link" data-page="calculo-tempo">
+                    <i class="material-icons">access_time</i> Cálculo de Tempo
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="page-content active" data-page="dashboard">
+                <h1>Dashboard de Visão Geral</h1>
+                
+                <section class="overview-cards">
+                    <div class="card total-materiais">
+                        <h3>Custo Total de Materiais (Base Mensal)</h3>
+                        <p id="custo-total-materiais">R$ 0,00</p>
+                    </div>
+                    <div class="card total-mo">
+                        <h3>Total Mão de Obra / Maquinário (Valor/Hora Base)</h3>
+                        <p id="custo-total-mo">R$ 0,00</p>
+                    </div>
+                    <div class="card total-admin">
+                        <h3>Custos Administrativos (Mensal)</h3>
+                        <p id="custo-total-admin">R$ 0,00</p>
+                    </div>
+                </section>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <h2>Status: Modo Front-end (Dados Carregados com Sucesso)</h2>
+                    <p>Os dados de custos estão embutidos no arquivo script.js e as variáveis de precificação são salvas no **localStorage**.</p>
+                </div>
+            </section>
+            
+            <section class="page-content" data-page="materiais">
+                <h1>Gerenciamento de Materiais, Profissionais e Maquinário</h1>
+                <div class="details-panel" style="background: white; margin-top: 20px;">
+                    <div class="panel-header">
+                        <h2>Custos Detalhados (Dados Internos)</h2>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px; color: #3498db;">Custos Fixos (Materiais e Administrativos)</h3>
+                    <table class="data-table" id="tabela-materiais">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Nome</th>
+                                <th>Qtd. Mín. (Base)</th>
+                                <th>Custo Unitário (R$)</th>
+                                <th>Custo Total (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+
+                    <h3 style="margin-top: 30px; color: #e67e22;">Custos de Profissionais e Maquinário (Custo/Hora)</h3>
+                    <table class="data-table" id="tabela-recursos">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Nome</th>
+                                <th>Valor/Hora (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section class="page-content" data-page="precificacao">
+                <h1>Ferramenta de Precificação de Postes Personalizados</h1>
+                <section class="details-and-creator">
+                    <div class="details-panel">
+                        <div class="panel-header">
+                            <h2>Definição de Variáveis do Produto</h2>
+                        </div>
+                        
+                        <div class="area-mo">
+                            <h3>Custos Variáveis e Estruturais</h3>
+                            <p>Adicione/Edite custos de tubos, pintura e emendas. (Custo total do poste)</p>
+                            
+                            <div id="controles-variaveis-construcao">
+                                <div class="mo-controls recalc-item" data-id="tubo-principal">
+                                    <label contenteditable="true" data-type="name">Tubo Principal (Metros):</label>
+                                    <input type="number" value="150.00" min="0" step="0.01" class="recalc-input" data-type="value">
+                                    <label contenteditable="true" data-type="label-multi">Metragem:</label>
+                                    <input type="number" value="5.0" min="0" step="0.1" class="recalc-input tempo-input" data-is-multiplier="true" data-type="multiplier">
+                                </div>
+                                
+                                <div class="mo-controls recalc-item" data-id="pintura-epoxi">
+                                    <label contenteditable="true" data-type="name">Custo Tinta Epóxi (Litro):</label>
+                                    <input type="number" value="150.00" min="0" step="0.01" class="recalc-input" data-type="value">
+                                    <label contenteditable="true" data-type="label-multi">Litros Necessários:</label>
+                                    <input type="number" value="0.5" min="0" step="0.1" class="recalc-input tempo-input" data-is-multiplier="true" data-type="multiplier">
+                                </div>
+                                
+                                <div class="mo-controls recalc-item" data-id="parafusos">
+                                    <label contenteditable="true" data-type="name">Parafusos (Unid.):</label>
+                                    <input type="number" value="1.50" min="0" step="0.01" class="recalc-input" data-type="value">
+                                    <label contenteditable="true" data-type="label-multi">Unidades:</label>
+                                    <input type="number" value="10.0" min="0" step="0.1" class="recalc-input tempo-input" data-is-multiplier="true" data-type="multiplier">
+                                </div>
+                                
+                                </div>
+                            <button id="add-variavel-construcao">Adicionar Custo Variável</button>
+                        </div>
+                        
+                        <div class="area-mo" style="margin-top: 20px;">
+                            <h3>Tempo de Mão de Obra e Maquinário (Horas)</h3>
+                            <div id="controles-tempo-mo">
+                                </div>
+                        </div>
+                        
+                        <div class="area-mo" style="margin-top: 20px;">
+                            <h3>Custos Adicionais e Componentes</h3>
+                            <div class="recalc-item">
+                                <h4>Iluminação (Lâmpadas)</h4>
+                                <label><input type="checkbox" name="iluminacao" data-custo="10.00" class="recalc-input"> Lâmpadas LED (2x)</label><br>
+                                <label><input type="checkbox" name="iluminacao" data-custo="25.00" class="recalc-input"> Iluminação RGB (Custo +)</label>
+                            </div>
+                            <div class="recalc-item" style="margin-top: 10px;">
+                                <h4>Extras</h4>
+                                <label><input type="checkbox" name="adicional" data-custo="50.00" class="recalc-input"> Placa Solar de Pequeno Porte</label>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="creator-panel">
+                        <div class="panel-header">
+                            <h2>Cálculo Final</h2>
+                        </div>
+                        
+                        <div class="creator-section">
+                            <h4>Rateio de Custos Fixos Admin</h4>
+                            <p>Percentual (em %) do Custo Admin Mensal que será rateado neste produto.</p>
+                            <input type="number" id="rateio-admin" value="0.5" min="0" step="0.1" class="recalc-input">
+                        </div>
+
+                        <div class="creator-section" style="margin-top: 15px;">
+                            <h4>Margem de Lucro Desejada</h4>
+                            <p>Percentual de lucro desejado sobre o custo total (em %).</p>
+                            <input type="number" id="margem-lucro" value="40" min="0" step="1" class="recalc-input">
+                        </div>
+                        
+                        <div class="creator-section" style="margin-top: 15px;">
+                            <h4>Cor da Pintura</h4>
+                            <div class="color-picker">
+                                <span class="color-swatch active" data-cor="Preto" style="background-color: #000;"></span>
+                                <span class="color-swatch" data-cor="Cinza" style="background-color: #7f8c8d;"></span>
+                                <span class="color-swatch" data-cor="Branco" style="background-color: #fff; border: 1px solid #ccc;"></span>
+                                <span class="color-swatch" data-cor="Verde" style="background-color: #4CAF50;"></span>
+                            </div>
+                            <p class="cor-selecionada">Cor selecionada: Preto</p>
+                        </div>
+
+                        <div class="creator-section">
+                            <h4>Quantidade</h4>
+                            <input type="number" id="quantidade" value="1" min="1" class="recalc-input">
+                        </div>
+
+                        <button id="calcular-preco">CALCULAR PREÇO</button>
+                        <p class="preco-final">
+                            PREÇO TOTAL ESTIMADO: <span id="preco-estimado">R$ 0,00</span>
+                        </p>
+                    </div>
+                </section>
+            </section>
+            
+            <section class="page-content" data-page="custos-fixos">
+                <h1>Gerenciamento de Custos Fixos</h1>
+                <p>Detalhes e ferramentas para rateio de Aluguel, Internet, Salários Fixos, etc.</p>
+            </section>
+
+            <section class="page-content" data-page="orcamentos">
+                <h1>Emissão de Orçamentos</h1>
+                <p>Aqui ficará o histórico e geração de novos orçamentos baseados na precificação.</p>
+            </section>
+
+            <section class="page-content" data-page="calculo-tempo">
+                <div class="container">
+                    <h1>Configuração Dinâmica de Roteiro de Fabricação</h1>
+
+                    <div class="input-group">
+                        <label for="tamanhoPoste">Tamanho do Poste (metros):</label>
+                        <input type="number" id="tamanhoPoste" step="0.1" min="1" max="12" placeholder="Ex: 5.5" onchange="renderizarRoteiro()" onkeyup="renderizarRoteiro()">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tipoFlange">Tipo de Poste para Plasma:</label>
+                        <select id="tipoFlange" onchange="renderizarRoteiro()">
+                            <option value="flang">Flangeado (Flang)</option>
+                            <option value="eng">Engastado (Eng)</option>
+                        </select>
+                        <p style="font-size: 0.9em; color: #007bff; margin-top: 8px;">* Selecionar **Flangeado** adiciona automaticamente os itens **Soldagem Base** e **Acabamento** ao roteiro.</p>
+                    </div>
+
+                    <h2>Itens de Roteiro Customizáveis (Base de Dados)</h2>
+                    <div id="itensDisponiveis">
+                         </div>
+
+                    <button class="btn-adicionar" onclick="abrirModalAdicionar()">+ Adicionar Novo Item</button>
+
+                    <h2>Roteiro Atual do Poste</h2>
+                    <div id="roteiroAtual">
+                        <p style="color: #6c757d;">Selecione os itens acima e clique em "Adicionar ao Roteiro".</p>
+                    </div>
+
+                    <div class="resultado" id="resultado">
+                        <h2>Tempo Total de Operação (Roteiro)</h2>
+                        <p>Selecione um tamanho de poste e adicione itens ao roteiro.</p>
+                    </div>
+
+                </div>
+
+                <div id="itemModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close-btn" onclick="fecharModal()">&times;</span>
+                        <h2>Editar/Adicionar Item</h2>
+
+                        <label for="modalNome">Nome do Item:</label>
+                        <input type="text" id="modalNome" required>
+
+                        <label for="modalSetor">Setor:</label>
+                        <input type="text" id="modalSetor" placeholder="Serralheria, Pintura, etc." required>
+
+                        <label for="modalProfissional">Profissional:</label>
+                        <input type="text" id="modalProfissional" placeholder="Pleno, Sênior, etc." required>
+
+                        <label for="modalDependeMedidas">Depende de Medidas (Tempo variável por tamanho)?</label>
+                        <input type="checkbox" id="modalDependeMedidas" onchange="toggleTabelaTempo()">
+
+                        <label for="modalDependeFlange">Depende de Flange/Engastado?</label>
+                        <input type="checkbox" id="modalDependeFlange" onchange="toggleTabelaTempo()">
+
+                        <label for="modalOperacaoConjunto">Operação em Conjunto (Não somar Setup/Somar apenas Operação)?</label>
+                        <input type="checkbox" id="modalOperacaoConjunto">
+
+                        <div id="tabelaTempoModal" class="tempo-section">
+                            <div id="tabelaTempoSimples">
+                                <label class="tabela-header">Tabela de Tempo (minutos - Setup/Operação)</label>
+                                <div class="tempo-grid">
+                                    <span>Faixa</span>
+                                    <span>Setup</span>
+                                    <span>Operação</span>
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>1 a 3.9m / Fixo:</span>
+                                    <input type="number" step="0.1" id="modalSetup1" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalOperacao1" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid" id="row4a6">
+                                    <span>4 a 6m:</span>
+                                    <input type="number" step="0.1" id="modalSetup2" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalOperacao2" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid" id="row6a12">
+                                    <span>6.1 a 12m:</span>
+                                    <input type="number" step="0.1" id="modalSetup3" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalOperacao3" placeholder="Op." value="0">
+                                </div>
+                            </div>
+
+                            <div id="tabelaTempoDual" style="display:none;">
+
+                                <label class="tabela-header">Tempos para FLANGEADO (Flang)</label>
+                                <div class="tempo-grid">
+                                    <span>Faixa</span>
+                                    <span>Setup</span>
+                                    <span>Operação</span>
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>1 a 3.9m:</span>
+                                    <input type="number" step="0.1" id="modalFlangSetup1" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalFlangOperacao1" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>4 a 6m:</span>
+                                    <input type="number" step="0.1" id="modalFlangSetup2" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalFlangOperacao2" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>6.1 a 12m:</span>
+                                    <input type="number" step="0.1" id="modalFlangSetup3" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalFlangOperacao3" placeholder="Op." value="0">
+                                </div>
+
+                                <label class="tabela-header" style="margin-top: 20px;">Tempos para ENGASTADO (Eng)</label>
+                                <div class="tempo-grid">
+                                    <span>Faixa</span>
+                                    <span>Setup</span>
+                                    <span>Operação</span>
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>1 a 3.9m:</span>
+                                    <input type="number" step="0.1" id="modalEngSetup1" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalEngOperacao1" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>4 a 6m:</span>
+                                    <input type="number" step="0.1" id="modalEngSetup2" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalEngOperacao2" placeholder="Op." value="0">
+                                </div>
+                                <div class="tempo-grid">
+                                    <span>6.1 a 12m:</span>
+                                    <input type="number" step="0.1" id="modalEngSetup3" placeholder="Setup" value="0">
+                                    <input type="number" step="0.1" id="modalEngOperacao3" placeholder="Op." value="0">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="modalEditIndex">
+                        <button style="margin-top: 15px;" onclick="salvarItem()">Salvar Item</button>
+                    </div>
+                </div>
+                </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script src="calculadora_tempo.js"></script>
+</body>
+</html>
